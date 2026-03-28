@@ -6,6 +6,33 @@ The robot navigates a grid arena autonomously, detects colored tiles using an AP
 
 ---
 
+## Project Structure
+
+```
+├── src/                              # MicroPython source code
+│   ├── APDS9960.py                   #   APDS9960 low-level driver
+│   ├── raw_apds9960.py               #   Minimal APDS9960 driver (raw only)
+│   ├── color_apds9960.py             #   Calibrated color detection
+│   ├── calibration.py                #   Interactive calibration tool
+│   ├── calibration.json              #   Saved calibration data (JSON)
+│   ├── calibration.csv               #   Saved calibration data (CSV)
+│   ├── explore_test.py               #   Main exploration algorithm
+│   ├── pwm_motor_test.py             #   PWM motor speed ramp test
+│   ├── srf05_test.py                 #   Ultrasonic distance test
+│   ├── gripper_test.py               #   Gripper open/close test
+│   ├── raw_apds9960_test.py          #   Raw color sensor test
+│   └── color_apds9960_test.py        #   Calibrated color sensor test
+├── images/                           # Photos and screenshots
+│   ├── bottomlayer.png               #   Robot bottom layer
+│   ├── image.png                     #   Robot photo
+│   ├── Screenshot (145).png          #   Screenshot
+│   └── Screenshot (146).png          #   Screenshot
+├── README.md
+└── fira_youth_drc_explorer_2025_rules_for_ai_agent.md
+```
+
+---
+
 ## Hardware
 
 | Component | Details |
@@ -56,30 +83,6 @@ The robot navigates a grid arena autonomously, detects colored tiles using an AP
 
 ---
 
-## Project Structure
-
-```
-├── APDS9960.py                      # APDS9960 low-level driver (raw + rule-based detection)
-├── raw_apds9960.py                  # Minimal APDS9960 driver (raw readings only)
-├── color_apds9960.py                # Calibrated color detection (Euclidean distance)
-├── calibration.py                   # Interactive calibration tool (CLI)
-├── calibration.json                 # Saved calibration data (JSON)
-├── calibration.csv                  # Saved calibration data (CSV)
-├── explore_test.py                  # Main exploration & grid navigation algorithm
-├── pwm_motor_test.py                # PWM motor speed ramp test
-├── srf05_test.py                    # SRF05 ultrasonic distance test
-├── gripper_test.py                  # Gripper open/close test
-├── raw_apds9960_test.py             # Raw APDS9960 reading test
-├── color_apds9960_test.py           # Calibrated color detection test
-├── fira_youth_drc_explorer_2025_rules_for_ai_agent.md  # Competition rules (Farsi)
-├── bottomlayer.png                  # Robot bottom layer photo
-├── image.png                        # Robot photo
-├── Screenshot (145).png             # Screenshot
-└── Screenshot (146).png             # Screenshot
-```
-
----
-
 ## Setup
 
 ### 1. Install MicroPython on Pico
@@ -90,16 +93,20 @@ The robot navigates a grid arena autonomously, detects colored tiles using an AP
 
 ### 2. Upload Files
 
-Use [Thonny IDE](https://thonny.org/) or [ampy](https://github.com/scientifichackers/ampy) to upload the `.py` files to the Pico:
+Use [Thonny IDE](https://thonny.org/) or [ampy](https://github.com/scientifichackers/ampy) to upload the files from `src/` to the Pico:
 
 ```bash
 # Using ampy
-ampy --port COM3 put raw_apds9960.py
-ampy --port COM3 put APDS9960.py
-ampy --port COM3 put color_apds9960.py
-ampy --port COM3 put calibration.py
-ampy --port COM3 put explore_test.py
-# ... upload other files as needed
+ampy --port COM3 put src/raw_apds9960.py
+ampy --port COM3 put src/APDS9960.py
+ampy --port COM3 put src/color_apds9960.py
+ampy --port COM3 put src/calibration.py
+ampy --port COM3 put src/calibration.json
+ampy --port COM3 put src/calibration.csv
+ampy --port COM3 put src/explore_test.py
+ampy --port COM3 put src/pwm_motor_test.py
+ampy --port COM3 put src/srf05_test.py
+ampy --port COM3 put src/gripper_test.py
 ```
 
 Or open the files in **Thonny** and save them directly to the Pico.
@@ -109,11 +116,11 @@ Or open the files in **Thonny** and save them directly to the Pico.
 Before running the main program, calibrate the APDS9960 sensor:
 
 ```bash
-# In Thonny REPL or any serial terminal, run:
+# In Thonny REPL or any serial terminal:
 import calibration
 ```
 
-Follow the on-screen prompts to calibrate each color (Black, White, Red, Green, Blue, Yellow). The calibration data is saved to `calibration.json` and `calibration.csv` on the Pico.
+Follow the on-screen prompts to calibrate each color (Black, White, Red, Green, Blue, Yellow).
 
 ### 4. Run the Robot
 
@@ -165,7 +172,7 @@ Drive motors run at slightly different PWM duty cycles to compensate for mechani
 
 ## Testing Individual Components
 
-Each module has a standalone test script:
+Each module has a standalone test script in `src/`:
 
 | Test | Command | Description |
 |---|---|---|
@@ -192,13 +199,13 @@ The full competition rules are available in [`fira_youth_drc_explorer_2025_rules
 
 ## Images
 
-![Bottom Layer](bottomlayer.png)
+![Bottom Layer](images/bottomlayer.png)
 
-![Robot](image.png)
+![Robot](images/image.png)
 
-![Screenshot 145](Screenshot%20(145).png)
+![Screenshot 145](images/Screenshot%20(145).png)
 
-![Screenshot 146](Screenshot%20(146).png)
+![Screenshot 146](images/Screenshot%20(146).png)
 
 ---
 
